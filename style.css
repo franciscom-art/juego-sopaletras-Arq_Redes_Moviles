@@ -1,0 +1,197 @@
+/* Variables de Diseño (Temas y Dimensiones) */
+:root {
+    --grid-size: 10; /* Usado en JS, solo referencia visual aquí */
+    --cell-size: 3.5vw;
+    --min-cell-size: 35px;
+    --max-cell-size: 45px;
+    --color-principal: #004a80; /* Azul Institucional (UTP sugerido) */
+    --color-fondo: #f4f4f4;
+    --color-resaltado: #4CAF50; /* Verde Éxito */
+    --color-seleccion: #a4cff0; /* Azul claro para selección temporal */
+}
+
+/* Estilos Globales y Tipografía */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: #333;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    color: var(--color-principal);
+    margin-bottom: 5px;
+    font-size: 2em;
+    text-align: center;
+}
+
+.subtitle {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1em;
+    color: #666;
+    text-align: center;
+}
+
+#contenedor-juego {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 900px;
+    width: 95%;
+    margin-bottom: 20px;
+}
+
+/* --- Estilos de la Cuadrícula --- */
+#wordsearch-grid {
+    display: grid;
+    /* Las celdas se ajustan para ocupar el espacio disponible, limitado por el max/min-cell-size */
+    grid-template-columns: repeat(var(--grid-size), clamp(var(--min-cell-size), var(--cell-size), var(--max-cell-size)));
+    grid-template-rows: repeat(var(--grid-size), clamp(var(--min-cell-size), var(--cell-size), var(--max-cell-size)));
+    border: 3px solid var(--color-principal);
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background-color: white;
+    user-select: none; /* Previene la selección de texto nativa */
+}
+
+.cell {
+    /* Las dimensiones son manejadas por el grid-template-columns/rows */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+    box-sizing: border-box;
+    transition: background-color 0.1s, color 0.1s;
+}
+
+.cell:hover {
+    background-color: #f0f0f0;
+}
+
+.cell.selected {
+    background-color: var(--color-seleccion); /* Azul claro temporal */
+}
+
+.cell.found {
+    background-color: var(--color-resaltado) !important;
+    color: white !important;
+    /* Animación sutil de escala al encontrar */
+    transform: scale(1.05);
+}
+
+/* --- Estilos de la Lista de Palabras --- */
+#wordlist-container {
+    width: 100%;
+    max-width: 250px;
+    padding: 18px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#wordlist-container h2 {
+    color: var(--color-principal);
+    border-bottom: 3px solid var(--color-principal);
+    padding-bottom: 8px;
+    margin-top: 0;
+    font-size: 1.4em;
+}
+
+#word-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+#word-list li {
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    transition: all 0.3s ease-out;
+}
+
+#word-list li.found {
+    text-decoration: line-through 2px;
+    color: #888;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* --- Controles y Mensajes --- */
+#controls {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#message-area {
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: var(--color-principal);
+    background-color: #e6f3ff;
+    min-height: 20px;
+    text-align: center;
+}
+
+#restart-btn {
+    background-color: var(--color-principal);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#restart-btn:hover {
+    background-color: #0066a9;
+}
+
+#restart-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    /* Ajuste para móviles: la lista de palabras va arriba o abajo */
+    #contenedor-juego {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+    
+    #wordlist-container {
+        order: -1; /* Mueve la lista de palabras arriba de la cuadrícula en móviles */
+        max-width: 90%;
+    }
+    
+    /* Asegurar que la cuadrícula ocupe el ancho disponible sin excederlo */
+    #wordsearch-grid {
+        max-width: 90vw;
+        width: 100%;
+    }
+
+    /* Recalcular el tamaño de celda usando un porcentaje del viewport (vw) en móviles */
+    :root {
+        --cell-size: 8.5vw; 
+    }
+    
+    .cell {
+        font-size: 0.9em;
+    }
+}
